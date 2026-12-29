@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jackbox Finder</title>
+<meta name="description" content="Find which Jackbox Party Pack has the game you want.">
+<meta name="theme-color" content="#5b2a86">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1 class="logo-ydkj"><svg class="ydkj" style="transform:rotate(-3deg)" viewBox="0 0 300 110" role="img" aria-label="Jackbox Finder">
+  <g font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-weight="900" fill="#ffd23f" stroke="#1d1030" stroke-width="3" paint-order="stroke" style="filter:drop-shadow(0 3px 0 #e8422e) drop-shadow(0 3px 0 #1d1030)">
+    <text x="4" y="32" font-size="30" textLength="292" lengthAdjust="spacingAndGlyphs">THE JACKBOX</text>
+    <text x="4" y="104" font-size="76" textLength="292" lengthAdjust="spacingAndGlyphs">FINDER</text>
+  </g></svg></h1><p>Which pack has that game?</p>
+  <button type="button" id="joinBtn" class="icon-btn header-btn join-btn" title="Join a game on jackbox.tv" aria-label="Join a game on jackbox.tv" aria-haspopup="dialog">
+    <span aria-hidden="true">📱</span>
+  </button>
+  <button type="button" id="packsBtn" class="icon-btn header-btn" title="Packs I own" aria-label="Packs I own" aria-haspopup="dialog">
+    <span aria-hidden="true">📚</span><span id="ownedCount" class="count-badge"></span>
+  </button>
+</header>
+<main>
+  <form id="filters" aria-label="Filters">
+    <div class="top-row">
+      <label>Search <input type="search" id="q" placeholder="Name or description"></label>
+      <button type="button" id="favOnly" class="toggle-btn" aria-pressed="false" title="Show favorites only"><span class="ti">☆</span> Favorites</button>
+      <button type="reset" class="icon-btn clear-btn" title="Clear filters" aria-label="Clear filters">✕</button>
+    </div>
+    <div class="second-row">
+      <div class="stepper" role="group" aria-label="Number of players">
+        <button type="button" id="pMinus" aria-label="Fewer players">−</button>
+        <output id="pOut" role="spinbutton" tabindex="0" aria-valuemin="0" aria-valuemax="17" aria-label="Number of players"><span aria-hidden="true">👤</span> <span id="pVal">Any</span></output>
+        <button type="button" id="pPlus" aria-label="More players">+</button>
+      </div>
+      <input type="hidden" id="players" value="0">
+      <button type="button" id="audOnly" class="toggle-btn" aria-pressed="false" title="Show only games with audience play-along"><span class="ti">📣</span> Audience</button>
+      
+    </div>
+    <div id="types" class="chips type-picker" role="group" aria-label="Game types"></div>
+    <div id="seriesPicks" class="chips type-picker series-picker" role="group" aria-label="Series"></div>
+  </form>
+  <p id="count" aria-live="polite"></p>
+  <ul id="results"></ul>
+</main>
+<dialog id="joinDlg" class="packs-dlg join-dlg" aria-labelledby="joinTitle">
+  <div class="dlg-head">
+    <h2 id="joinTitle"><span aria-hidden="true">📱</span> Join a game</h2>
+    <button type="button" id="joinClose" class="icon-btn dlg-close" title="Close" aria-label="Close">✕</button>
+  </div>
+  <form id="joinForm" class="join-form">
+    <label for="roomCode" class="join-label">Room code</label>
+    <input id="roomCode" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false"
+      placeholder="ABCD" aria-label="Room code (4 letters)" pattern="[A-Za-z]{4}" inputmode="text">
+    <div class="join-actions">
+      <button type="submit" class="join-go">Join on jackbox.tv ↗</button>
+      <button type="button" id="copyInvite" class="sel-btn join-copy" title="Copy a link others can tap to join">🔗 Copy invite link</button>
+    </div>
+  </form>
+  <p class="join-msg" id="joinMsg" aria-live="polite">Enter the 4-letter code shown on the TV.</p>
+</dialog>
+<dialog id="packsDlg" class="packs-dlg" aria-labelledby="packsTitle">
+  <div class="dlg-head">
+    <h2 id="packsTitle"><span aria-hidden="true">📚</span> Packs I own</h2>
+    <button type="button" id="packsDone" class="icon-btn dlg-close" title="Close" aria-label="Close">✕</button>
+  </div>
+  <p id="packsHint" class="dlg-hint" hidden>Pick the packs you own to see only their games.</p>
+  <div class="dlg-tools">
+    <button type="button" id="packsAll" class="sel-btn" title="Select every pack">☑ All</button>
+    <button type="button" id="packsNone" class="sel-btn" title="Clear all pack selections">☐ None</button>
+  </div>
+  <div id="packs" class="chips"></div>
+</dialog>
+<dialog id="details" aria-labelledby="dTitle">
+  <button type="button" class="close" id="dClose" aria-label="Close">✕</button>
+  <div id="dThumb"></div>
+  <div class="dBody">
+    <div class="dHead"><h2 id="dTitle"></h2><span id="dPlayers"></span></div>
+    <div id="dMeta"></div>
+    <p id="dDesc"></p>
+    <div id="dTags" class="tags"></div>
+    <p class="links" id="dLinks"></p>
+  </div>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1191 @@
+{
+ "types": {
+  "drawing": "Drawing",
+  "writing": "Writing / Joke",
+  "trivia": "Trivia",
+  "bluffing": "Bluffing / Lies",
+  "audio": "Audio / Sound",
+  "music": "Music",
+  "deduction": "Social Deduction",
+  "voting": "Voting / Opinion",
+  "guessing": "Guessing",
+  "word": "Word Play",
+  "performance": "Performance / Talking",
+  "coop": "Co-op",
+  "puzzle": "Puzzle",
+  "personal": "Know Your Friends",
+  "action": "Action / Reflex",
+  "debate": "Debate / Argue",
+  "teams": "Teams"
+ },
+ "games": [
+  {
+   "name": "You Don't Know Jack 2015",
+   "pack": 1,
+   "series": "You Don't Know Jack",
+   "players": [
+    1,
+    4
+   ],
+   "types": [
+    "trivia"
+   ],
+   "desc": "Irreverent trivia quiz show with Dis or Dat and the Jack Attack.",
+   "wiki": "You Don't Know Jack 2015",
+   "image": "img/you-don-t-know-jack-2015.png",
+   "audience": false
+  },
+  {
+   "name": "Drawful",
+   "pack": 1,
+   "series": "Drawful",
+   "players": [
+    3,
+    8
+   ],
+   "types": [
+    "drawing",
+    "bluffing"
+   ],
+   "desc": "Draw weird prompts, then fake titles for everyone else's drawings.",
+   "image": "img/drawful.png",
+   "audience": false
+  },
+  {
+   "name": "Word Spud",
+   "pack": 1,
+   "series": null,
+   "players": [
+    2,
+    8
+   ],
+   "types": [
+    "word",
+    "voting"
+   ],
+   "desc": "Word association chain; others vote whether each addition is good.",
+   "image": "img/word-spud.jpg",
+   "audience": false
+  },
+  {
+   "name": "Lie Swatter",
+   "pack": 1,
+   "series": null,
+   "players": [
+    1,
+    100
+   ],
+   "types": [
+    "trivia"
+   ],
+   "desc": "Fast true-or-false fact swatting.",
+   "image": "img/lie-swatter.jpg",
+   "audience": false
+  },
+  {
+   "name": "Fibbage XL",
+   "pack": 1,
+   "series": "Fibbage",
+   "players": [
+    2,
+    8
+   ],
+   "types": [
+    "bluffing",
+    "trivia",
+    "writing"
+   ],
+   "desc": "Write fake answers to obscure facts and find the truth.",
+   "image": "img/fibbage-xl.png",
+   "audience": false
+  },
+  {
+   "name": "Fibbage 2",
+   "pack": 2,
+   "series": "Fibbage",
+   "players": [
+    2,
+    8
+   ],
+   "types": [
+    "bluffing",
+    "trivia",
+    "writing"
+   ],
+   "desc": "More Fibbage, with the Defibrillator power-up.",
+   "image": "img/fibbage-2.png",
+   "audience": true
+  },
+  {
+   "name": "Earwax",
+   "pack": 2,
+   "series": null,
+   "players": [
+    3,
+    8
+   ],
+   "types": [
+    "audio"
+   ],
+   "desc": "Answer prompts by combining two sound effects.",
+   "image": "img/earwax.jpg",
+   "audience": true
+  },
+  {
+   "name": "Bidiots",
+   "pack": 2,
+   "series": null,
+   "players": [
+    3,
+    6
+   ],
+   "types": [
+    "drawing"
+   ],
+   "desc": "Draw art for categories, then bid on it in an auction to collect the valuable pieces.",
+   "image": "img/bidiots.png",
+   "audience": false
+  },
+  {
+   "name": "Quiplash XL",
+   "pack": 2,
+   "series": "Quiplash",
+   "players": [
+    3,
+    8
+   ],
+   "types": [
+    "writing",
+    "voting"
+   ],
+   "desc": "Head-to-head funny answers to prompts, voted by everyone.",
+   "image": "img/quiplash-xl.png",
+   "audience": true
+  },
+  {
+   "name": "Bomb Corp.",
+   "pack": 2,
+   "series": null,
+   "players": [
+    1,
+    4
+   ],
+   "types": [
+    "coop",
+    "puzzle"
+   ],
+   "desc": "Co-op bomb defusal following increasingly absurd rules.",
+   "image": "img/bomb-corp.jpg",
+   "audience": false
+  },
+  {
+   "name": "Quiplash 2",
+   "pack": 3,
+   "series": "Quiplash",
+   "players": [
+    3,
+    8
+   ],
+   "types": [
+    "writing",
+    "voting"
+   ],
+   "desc": "Quiplash with the Last Lash round and custom prompts.",
+   "image": "img/quiplash-2.png",
+   "audience": true
+  },
+  {
+   "name": "Trivia Murder Party",
+   "pack": 3,
+   "series": "Trivia Murder Party",
+   "players": [
+    1,
+    8
+   ],
+   "types": [
+    "trivia",
+    "action"
+   ],
+   "desc": "Horror trivia; wrong answers send you to deadly minigames.",
+   "image": "img/trivia-murder-party.png",
+   "audience": true
+  },
+  {
+   "name": "Guesspionage",
+   "pack": 3,
+   "series": null,
+   "players": [
+    2,
+    8
+   ],
+   "types": [
+    "guessing"
+   ],
+   "desc": "Guess what percentage of people answered a survey a certain way.",
+   "image": "img/guesspionage.png",
+   "audience": true
+  },
+  {
+   "name": "Tee K.O.",
+   "pack": 3,
+   "series": "Tee K.O.",
+   "players": [
+    3,
+    8
+   ],
+   "types": [
+    "drawing",
+    "writing",
+    "voting"
+   ],
+   "desc": "Draw pictures, write slogans, combine into T-shirts that battle.",
+   "alsoIn": [
+    "Party Starter"
+   ],
+   "image": "img/tee-k-o.png",
+   "audience": true
+  },
+  {
+   "name": "Fakin' It",
+   "pack": 3,
+   "series": "Fakin' It",
+   "players": [
+    3,
+    6
+   ],
+   "types": [
+    "deduction",
+    "performance",
+    "action"
+   ],
+   "desc": "Find the faker who doesn't know the task (hands up, point, etc).",
+   "image": "img/fakin-it.png",
+   "audience": true
+  },
+  {
+   "name": "Fibbage 3",
+   "pack": 4,
+   "series": "Fibbage",
+   "players": [
+    2,
+    8
+   ],
+   "types": [
+    "bluffing",
+    "trivia",
+    "writing"
+   ],
+   "desc": "Fibbage with video questions. Includes the Fibbage: Enough About You mode.",
+   "image": "img/fibbage-3.png",
+   "audience": true
+  },
+  {
+   "name": "Fibbage: Enough About You",
+   "pack": 4,
+   "series": "Fibbage",
+   "players": [
+    2,
+    8
+   ],
+   "types": [
+    "bluffing",
+    "personal",
+    "writing"
+   ],
+   "desc": "Fibbage variant with facts about the players themselves.",
+   "wiki": "Fibbage: Enough About You",
+   "image": "img/fibbage-enough-about-you.png",
+   "audience": true
+  },
+  {
+   "name": "Survive the Internet",
+   "pack": 4,
+   "series": null,
+   "players": [
+    3,
+    8
+   ],
+   "types": [
+    "writing",
+    "personal",
+    "voting"
+   ],
+   "desc": "Twist friends' answers out of context as fake online posts.",
+   "image": "img/survive-the-internet.jpg",
+   "audience": true
+  },
+  {
+   "name": "Monster Seeking Monster",
+   "pack": 4,
+   "series": null,
+   "players": [
+    3,
+    7
+   ],
+   "types": [
+    "deduction",
+    "writing"
+   ],
+   "desc": "Text-message dating game with secret monster powers.",
+   "image": "img/monster-seeking-monster.png",
+   "audience": true
+  },
+  {
+   "name": "Bracketeering",
+   "pack": 4,
+   "series": null,
+   "players": [
+    3,
+    16
+   ],
+   "types": [
+    "writing",
+    "voting",
+    "guessing"
+   ],
+   "desc": "Answers battle through a tournament bracket; bet on winners.",
+   "image": "img/bracketeering.png",
+   "audience": true
+  },
+  {
+   "name": "Civic Doodle",
+   "pack": 4,
+   "series": null,
+   "players": [
+    3,
+    8
+   ],
+   "types": [
+    "drawing",
+    "voting"
+   ],
+   "desc": "Collaboratively improve a town mural, drawing on top of each other.",
+   "image": "img/civic-doodle.png",
+   "audience": true
+  },
+  {
+   "name": "You Don't Know Jack: Full Stream",
+   "pack": 5,
+   "series": "You Don't Know Jack",
+   "players": [
+    1,
+    8
+   ],
+   "types": [
+    "trivia"
+   ],
+   "desc": "YDKJ with streaming focus and the Jack Attack.",
+   "image": "img/you-don-t-know-jack-full-stream.PNG",
+   "audience": true
+  },
+  {
+   "name": "Split the Room",
+   "pack": 5,
+   "series": null,
+   "players": [
+    3,
+    8
+   ],
+   "types": [
+    "writing",
+    "voting"
+   ],
+   "desc": "Complete hypothetical scenarios to split the room's opinion 50/50.",
+   "image": "img/split-the-room.png",
+   "audience": true
+  },
+  {
+   "name": "Mad Verse City",
+   "pack": 5,
+   "series": null,
+   "players": [
+    3,
+    8
+   ],
+   "types": [
+    "writing",
+    "music",
+    "voting"
+   ],
+   "desc": "Robot rap battles: write rhymes, robots rap them aloud.",
+   "image": "img/mad-verse-city.png",
+   "audience": true
+  },
+  {
+   "name": "Patently Stupid",
+   "pack": 5,
+   "series": null,
+   "players": [
+    3,
+    8
+   ],
+   "types": [
+    "drawing",
+    "writing",
+    "performance"
+   ],
+   "desc": "Invent and pitch absurd inventions to solve problems.",
+   "image": "img/patently-stupid.png",
+   "audience": true
+  },
+  {
+   "name": "Zeeple Dome",
+   "pack": 5,
+   "series": null,
+   "players": [
+    1,
+    6
+   ],
+   "types": [
+    "action",
+    "coop"
+   ],
+   "desc": "Physics slingshot arena battles against aliens.",
+   "image": "img/zeeple-dome.png",
+   "audience": false
+  },
+  {
+   "name": "Trivia Murder Party 2",
+   "pack": 6,
+   "series": "Trivia Murder Party",
+   "players": [
+    1,
+    8
+   ],
+   "types": [
+    "trivia",
+    "action"
+   ],
+   "desc": "Sequel with new killing-floor minigames.",
+   "alsoIn": [
+    "Party Starter"
+   ],
+   "image": "img/trivia-murder-party-2.png",
+   "audience": true
+  },
+  {
+   "name": "Role Models",
+   "pack": 6,
+   "series": null,
+   "players": [
+    3,
+    6
+   ],
+   "types": [
+    "personal",
+    "voting"
+   ],
+   "desc": "Decide which friend fits which role (e.g. Hogwarts houses).",
+   "image": "img/role-models.PNG",
+   "audience": true
+  },
+  {
+   "name": "Joke Boat",
+   "pack": 6,
+   "series": null,
+   "players": [
+    3,
+    8
+   ],
+   "types": [
+    "writing",
+    "performance"
+   ],
+   "desc": "Write jokes and perform them aloud as cruise ship comedians.",
+   "image": "img/joke-boat.png",
+   "audience": true
+  },
+  {
+   "name": "Dictionarium",
+   "pack": 6,
+   "series": null,
+   "players": [
+    3,
+    8
+   ],
+   "types": [
+    "writing",
+    "word",
+    "voting"
+   ],
+   "desc": "Define made-up words, synonyms, and use them in sentences.",
+   "image": "img/dictionarium.png",
+   "audience": true
+  },
+  {
+   "name": "Push the Button",
+   "pack": 6,
+   "series": null,
+   "players": [
+    4,
+    10
+   ],
+   "types": [
+    "deduction"
+   ],
+   "desc": "Find the hidden aliens on the spaceship before time runs out.",
+   "image": "img/push-the-button.png",
+   "audience": false
+  },
+  {
+   "name": "Quiplash 3",
+   "pack": 7,
+   "series": "Quiplash",
+   "players": [
+    3,
+    8
+   ],
+   "types": [
+    "writing",
+    "voting"
+   ],
+   "desc": "Quiplash with claymation look and the Thriplash round.",
+   "alsoIn": [
+    "Party Starter",
+    "Party Essentials (Netflix)"
+   ],
+   "image": "img/quiplash-3.png",
+   "audience": true
+  },
+  {
+   "name": "The Devils and the Details",
+   "pack": 7,
+   "series": null,
+   "players": [
+    3,
+    8
+   ],
+   "types": [
+    "coop",
+    "performance"
+   ],
+   "desc": "Devil family does chores together by calling out to each other; selfish chores tempt you.",
+   "image": "img/the-devils-and-the-details.png",
+   "audience": true
+  },
+  {
+   "name": "Champ'd Up",
+   "pack": 7,
+   "series": null,
+   "players": [
+    3,
+    8
+   ],
+   "types": [
+    "drawing",
+    "writing",
+    "voting"
+   ],
+   "desc": "Draw champions and challengers who battle over categories; similar to Tee K.O.",
+   "image": "img/champ-d-up.PNG",
+   "audience": true
+  },
+  {
+   "name": "Talking Points",
+   "pack": 7,
+   "series": null,
+   "players": [
+    3,
+    8
+   ],
+   "types": [
+    "performance"
+   ],
+   "desc": "Improvise a presentation from slides you've never seen.",
+   "image": "img/talking-points.png",
+   "audience": true
+  },
+  {
+   "name": "Blather 'Round",
+   "pack": 7,
+   "series": null,
+   "players": [
+    2,
+    6
+   ],
+   "types": [
+    "guessing",
+    "word",
+    "coop"
+   ],
+   "desc": "Describe a pop culture thing using limited sentence templates.",
+   "image": "img/blather-round.png",
+   "audience": true
+  },
+  {
+   "name": "Drawful: Animate",
+   "pack": 8,
+   "series": "Drawful",
+   "players": [
+    3,
+    10
+   ],
+   "types": [
+    "drawing",
+    "bluffing"
+   ],
+   "desc": "Drawful with two-frame animated drawings.",
+   "wiki": "Drawful: Animate",
+   "image": "img/drawful-animate.png",
+   "audience": true
+  },
+  {
+   "name": "The Wheel of Enormous Proportions",
+   "pack": 8,
+   "series": null,
+   "players": [
+    2,
+    8
+   ],
+   "types": [
+    "trivia",
+    "guessing"
+   ],
+   "desc": "Trivia earns slices on a giant wheel that answers your question.",
+   "image": "img/the-wheel-of-enormous-proportions.png",
+   "audience": true
+  },
+  {
+   "name": "Job Job",
+   "pack": 8,
+   "series": null,
+   "players": [
+    3,
+    10
+   ],
+   "types": [
+    "writing",
+    "word",
+    "voting"
+   ],
+   "desc": "Answer job interview questions using words from others' answers.",
+   "image": "img/job-job.png",
+   "audience": true
+  },
+  {
+   "name": "The Poll Mine",
+   "pack": 8,
+   "series": null,
+   "players": [
+    2,
+    10
+   ],
+   "types": [
+    "personal",
+    "guessing",
+    "teams"
+   ],
+   "desc": "Teams guess how the group ranked poll answers.",
+   "image": "img/the-poll-mine.png",
+   "audience": true
+  },
+  {
+   "name": "Weapons Drawn",
+   "pack": 8,
+   "series": null,
+   "players": [
+    4,
+    8
+   ],
+   "types": [
+    "drawing",
+    "deduction"
+   ],
+   "desc": "Murder mystery where clues hide letters inside drawings.",
+   "image": "img/weapons-drawn.png",
+   "audience": true
+  },
+  {
+   "name": "Fibbage 4",
+   "pack": 9,
+   "series": "Fibbage",
+   "players": [
+    2,
+    8
+   ],
+   "types": [
+    "bluffing",
+    "trivia",
+    "writing"
+   ],
+   "desc": "Fibbage with Fibbage: Enough About You and a Final Fibbage.",
+   "alsoIn": [
+    "Party Essentials (Netflix)"
+   ],
+   "image": "img/fibbage-4.png",
+   "audience": true
+  },
+  {
+   "name": "Roomerang",
+   "pack": 9,
+   "series": null,
+   "players": [
+    4,
+    9
+   ],
+   "types": [
+    "writing",
+    "performance",
+    "voting"
+   ],
+   "desc": "Reality-TV elimination show with roles and answers.",
+   "image": "img/roomerang.png",
+   "audience": true
+  },
+  {
+   "name": "Junktopia",
+   "pack": 9,
+   "series": null,
+   "players": [
+    3,
+    8
+   ],
+   "types": [
+    "writing",
+    "performance",
+    "voting"
+   ],
+   "desc": "Buy junk, give it a fake name and history, and pitch it aloud for profit.",
+   "image": "img/junktopia.png",
+   "audience": true
+  },
+  {
+   "name": "Nonsensory",
+   "pack": 9,
+   "series": null,
+   "players": [
+    3,
+    8
+   ],
+   "types": [
+    "drawing",
+    "writing",
+    "guessing"
+   ],
+   "desc": "Draw or write to show where something sits on a scale; others guess the number.",
+   "image": "img/nonsensory.PNG",
+   "audience": true
+  },
+  {
+   "name": "Quixort",
+   "pack": 9,
+   "series": null,
+   "players": [
+    1,
+    10
+   ],
+   "types": [
+    "trivia",
+    "puzzle",
+    "action",
+    "teams"
+   ],
+   "desc": "Team falling-block game sorting answers into order. Includes solo endless Quixort Forever.",
+   "image": "img/quixort.png",
+   "audience": true
+  },
+  {
+   "name": "Tee K.O. 2",
+   "pack": 10,
+   "series": "Tee K.O.",
+   "players": [
+    3,
+    8
+   ],
+   "types": [
+    "drawing",
+    "writing",
+    "voting"
+   ],
+   "desc": "T-shirt battle sequel with new modes.",
+   "image": "img/tee-k-o-2.png",
+   "audience": true
+  },
+  {
+   "name": "FixyText",
+   "pack": 10,
+   "series": null,
+   "players": [
+    3,
+    8
+   ],
+   "types": [
+    "writing",
+    "teams",
+    "voting"
+   ],
+   "desc": "Collaboratively write text-message replies in real time.",
+   "wiki": "Fixy Text",
+   "image": "img/fixytext.png",
+   "audience": true
+  },
+  {
+   "name": "Timejinx",
+   "pack": 10,
+   "series": null,
+   "players": [
+    1,
+    8
+   ],
+   "types": [
+    "trivia",
+    "guessing"
+   ],
+   "desc": "Guess the year of historical events and pop culture.",
+   "image": "img/timejinx.png",
+   "audience": true
+  },
+  {
+   "name": "Hypnotorious",
+   "pack": 10,
+   "series": null,
+   "players": [
+    4,
+    8
+   ],
+   "types": [
+    "deduction"
+   ],
+   "desc": "Find your group and the hidden outsiders via identity clues.",
+   "image": "img/hypnotorious.png",
+   "audience": true
+  },
+  {
+   "name": "Dodo Re Mi",
+   "pack": 10,
+   "series": null,
+   "players": [
+    1,
+    9
+   ],
+   "types": [
+    "music",
+    "action",
+    "coop"
+   ],
+   "desc": "Rhythm game playing instruments to form a band.",
+   "image": "img/dodo-re-mi.jpg",
+   "audience": true
+  },
+  {
+   "name": "Hear Say",
+   "pack": 11,
+   "series": null,
+   "players": [
+    2,
+    8
+   ],
+   "types": [
+    "audio",
+    "performance",
+    "voting"
+   ],
+   "desc": "Record sound effects and dialogue with your phone's mic; winning sounds play in short movie clips.",
+   "image": "img/hear-say.png",
+   "audience": true
+  },
+  {
+   "name": "Cookie Haus",
+   "pack": 11,
+   "series": null,
+   "players": [
+    3,
+    8
+   ],
+   "types": [
+    "drawing",
+    "writing",
+    "voting"
+   ],
+   "desc": "Decorate, sprinkle and name cookies to match odd customers' orders, then vote.",
+   "image": "img/cookie-haus.png",
+   "audience": true
+  },
+  {
+   "name": "Doominate",
+   "pack": 11,
+   "series": null,
+   "players": [
+    3,
+    8
+   ],
+   "types": [
+    "writing",
+    "voting"
+   ],
+   "desc": "Head-to-head joke writing where you ruin lovely things; final round un-ruins them.",
+   "image": "img/doominate.png",
+   "audience": true
+  },
+  {
+   "name": "Legends of Trivia",
+   "pack": 11,
+   "series": null,
+   "players": [
+    1,
+    6
+   ],
+   "types": [
+    "trivia",
+    "coop"
+   ],
+   "desc": "Co-op fantasy RPG trivia: answer together to fight monsters, earn gold, face a boss.",
+   "image": "img/legends-of-trivia.png",
+   "audience": true
+  },
+  {
+   "name": "Suspectives",
+   "pack": 11,
+   "series": null,
+   "players": [
+    4,
+    8
+   ],
+   "types": [
+    "deduction",
+    "personal"
+   ],
+   "desc": "One player committed a crime; clues come from everyone's survey answers (one clue is false).",
+   "image": "img/suspectives.png",
+   "audience": true
+  },
+  {
+   "name": "Drawful 2",
+   "pack": "Standalone",
+   "series": "Drawful",
+   "players": [
+    3,
+    8
+   ],
+   "types": [
+    "drawing",
+    "bluffing"
+   ],
+   "desc": "Standalone Drawful sequel with custom episodes.",
+   "alsoIn": [
+    "Party Essentials (Netflix)"
+   ],
+   "image": "img/drawful-2.png",
+   "audience": true
+  },
+  {
+   "name": "Quiplash",
+   "pack": "Standalone",
+   "series": "Quiplash",
+   "players": [
+    3,
+    8
+   ],
+   "types": [
+    "writing",
+    "voting"
+   ],
+   "desc": "Original standalone Quiplash.",
+   "image": "img/quiplash.png",
+   "audience": true
+  },
+  {
+   "name": "Survey Scramble",
+   "pack": "Standalone",
+   "series": null,
+   "players": [
+    2,
+    10
+   ],
+   "types": [
+    "guessing",
+    "word",
+    "teams"
+   ],
+   "desc": "Team survey-guessing game with several modes (grew out of The Poll Mine).",
+   "wiki": "The Jackbox Survey Scramble",
+   "audience": true
+  },
+  {
+   "name": "Fakin' It All Night Long",
+   "pack": "Naughty Pack",
+   "series": "Fakin' It",
+   "players": [
+    3,
+    8
+   ],
+   "types": [
+    "deduction",
+    "performance",
+    "action"
+   ],
+   "desc": "Adult (17+) Fakin' It follow-up with new categories and a remote play mode.",
+   "image": "img/fakin-it-all-night-long.webp",
+   "audience": true
+  },
+  {
+   "name": "Dirty Drawful",
+   "pack": "Naughty Pack",
+   "series": "Drawful",
+   "players": [
+    3,
+    8
+   ],
+   "types": [
+    "drawing",
+    "bluffing"
+   ],
+   "desc": "Adult (17+) Drawful with spicy prompts and four colors.",
+   "image": "img/dirty-drawful.png",
+   "audience": true
+  },
+  {
+   "name": "Let Me Finish",
+   "pack": "Naughty Pack",
+   "series": null,
+   "players": [
+    3,
+    8
+   ],
+   "types": [
+    "debate",
+    "performance",
+    "drawing"
+   ],
+   "desc": "Two players argue an opinion aloud while drawing on an image; others vote.",
+   "image": "img/let-me-finish.png",
+   "audience": true
+  },
+  {
+   "name": "We Forgot a Card",
+   "pack": 12,
+   "series": null,
+   "players": [
+    3,
+    8
+   ],
+   "types": [
+    "writing",
+    "voting"
+   ],
+   "desc": "Write funny greetings inside greeting cards for special occasions.",
+   "image": "img/we-forgot-a-card.png",
+   "audience": true
+  },
+  {
+   "name": "MegaPals",
+   "pack": 12,
+   "series": null,
+   "players": [
+    3,
+    8
+   ],
+   "types": [
+    "word",
+    "personal",
+    "guessing"
+   ],
+   "desc": "Mind-meld: write many answers to a prompt and score for matching other players.",
+   "image": "img/megapals.png",
+   "audience": true
+  },
+  {
+   "name": "Debate and Switch",
+   "pack": 12,
+   "series": null,
+   "players": [
+    2,
+    8
+   ],
+   "types": [
+    "debate",
+    "performance",
+    "writing",
+    "voting"
+   ],
+   "desc": "Argue aloud for statements players wrote; audience votes yes or no.",
+   "image": "img/debate-and-switch.png",
+   "audience": true
+  },
+  {
+   "name": "Hyperface",
+   "pack": 12,
+   "series": null,
+   "players": [
+    3,
+    8
+   ],
+   "types": [
+    "drawing",
+    "voting"
+   ],
+   "desc": "Warp or draw on stock photos or selfies to match prompts.",
+   "image": "img/hyperface.png",
+   "audience": true
+  },
+  {
+   "name": "Idol Factions",
+   "pack": 12,
+   "series": null,
+   "players": [
+    2,
+    8
+   ],
+   "types": [
+    "trivia",
+    "action",
+    "teams"
+   ],
+   "desc": "Two teams race to sort answers into the right categories.",
+   "image": "img/idol-factions.png",
+   "audience": true
+  },
+  {
+   "name": "Trivia Murder Party 3",
+   "pack": "Standalone",
+   "series": "Trivia Murder Party",
+   "players": [
+    2,
+    8
+   ],
+   "types": [
+    "trivia",
+    "action"
+   ],
+   "desc": "Standalone sequel (early access on PC/Mac Sept 2026) with the Reviver Wheel and plot twists.",
+   "image": "img/trivia-murder-party-3.png",
+   "audience": false
+  }
+ ],
+ "typeIcons": {
+  "drawing": "🎨",
+  "writing": "✍️",
+  "trivia": "🧠",
+  "bluffing": "🤥",
+  "audio": "🔊",
+  "music": "🎵",
+  "deduction": "🕵️",
+  "voting": "🗳️",
+  "guessing": "🤔",
+  "word": "🔤",
+  "performance": "🎤",
+  "coop": "🤝",
+  "puzzle": "🧩",
+  "personal": "👥",
+  "action": "⚡",
+  "debate": "⚖️",
+  "teams": "🏁"
+ },
+ "packImages": {
+  "1": "img/pack-1.png",
+  "2": "img/pack-2.png",
+  "3": "img/pack-3.png",
+  "4": "img/pack-4.png",
+  "5": "img/pack-5.png",
+  "6": "img/pack-6.png",
+  "7": "img/pack-7.png",
+  "8": "img/pack-8.png",
+  "9": "img/pack-9.png",
+  "10": "img/pack-10.png",
+  "11": "img/pack-11.png",
+  "12": "img/pack-12.webp",
+  "Naughty Pack": "img/pack-naughty-pack.png",
+  "Party Starter": "img/pack-party-starter.png",
+  "Party Essentials (Netflix)": "img/pack-party-essentials-netflix.png"
+ }
+}
