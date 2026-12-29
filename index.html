@@ -18,10 +18,10 @@
     <text x="4" y="104" font-size="76" textLength="292" lengthAdjust="spacingAndGlyphs">FINDER</text>
   </g></svg></h1><p>Which pack has that game?</p>
   <button type="button" id="joinBtn" class="icon-btn header-btn join-btn" title="Join a game on jackbox.tv" aria-label="Join a game on jackbox.tv" aria-haspopup="dialog">
-    <span aria-hidden="true">📱</span>
+    <span class="stack-ico" aria-hidden="true"><span class="ico-main">📱</span><span class="ico-sub ico-out">↗</span></span>
   </button>
   <button type="button" id="packsBtn" class="icon-btn header-btn" title="Packs I own" aria-label="Packs I own" aria-haspopup="dialog">
-    <span aria-hidden="true">📚</span><span id="ownedCount" class="count-badge"></span>
+    <span class="stack-ico" aria-hidden="true"><span class="ico-main">📦</span><span class="ico-sub">🎮</span></span><span id="ownedCount" class="count-badge"></span>
   </button>
 </header>
 <main>
@@ -65,7 +65,7 @@
 </dialog>
 <dialog id="packsDlg" class="packs-dlg" aria-labelledby="packsTitle">
   <div class="dlg-head">
-    <h2 id="packsTitle"><span aria-hidden="true">📚</span> Packs I own</h2>
+    <h2 id="packsTitle"><span aria-hidden="true">📦</span> Packs I own</h2>
     <button type="button" id="packsDone" class="icon-btn dlg-close" title="Close" aria-label="Close">✕</button>
   </div>
   <p id="packsHint" class="dlg-hint" hidden>Pick the packs you own to see only their games.</p>

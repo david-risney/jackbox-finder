@@ -1,4 +1,4 @@
-const CACHE = 'jbf-v24';
+const CACHE = 'jbf-v25';
 const FILES = ['./', 'index.html', 'styles.css', 'app.js', 'games.json', 'manifest.webmanifest', 'icon.svg'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks =>
