@@ -326,3 +326,37 @@ header h1.logo-ydkj + p{margin:.55rem auto 0;font-size:.72rem;font-weight:700;le
 .stack-ico .ico-out{right:-.2em;top:-.15em;bottom:auto;font-size:.85em;font-weight:900;color:#ffd23f;
   text-shadow:0 0 2px #1d1030,0 0 2px #1d1030,0 1px 0 #1d1030;filter:none}
 .header-btn:hover .ico-out{transform:translate(2px,-2px);transition:transform .15s}
+
+/* ---------- Sticky header + filters, shrink on scroll ---------- */
+html,body{overflow-x:clip !important}
+header{position:sticky;top:0;z-index:20;transition:padding .2s}
+header .ydkj{transition:width .2s}
+header h1.logo-ydkj + p{transition:opacity .2s,max-height .2s,margin .2s;max-height:2em;overflow:hidden}
+body.scrolled header{padding-top:.4rem;padding-bottom:.4rem}
+body.scrolled header .ydkj{width:96px}
+body.scrolled header h1.logo-ydkj + p{opacity:0;max-height:0;margin:0}
+#filters{position:sticky;top:var(--hh,0px);z-index:10;background:var(--bg);margin:0 -1rem;padding:.6rem 1rem;
+  box-shadow:0 10px 12px -10px #000c}
+.top-row{grid-template-columns:1fr auto auto auto !important}
+#filters.collapsed > :not(.top-row){display:none !important}
+#filters.collapsed .top-row > label{font-size:0}
+#filters.collapsed .top-row > label input{font-size:1rem}
+.f-toggle{position:relative}
+.f-toggle .chev{display:inline-block;transition:transform .2s}
+#filters.collapsed .f-toggle .chev{transform:rotate(180deg)}
+.f-toggle .count-badge:empty{display:none}
+@media (max-width:40rem){.top-row{grid-template-columns:1fr auto auto auto !important}.top-row>label{grid-column:auto !important}}
+
+/* Fixed overlay instead of sticky, so shrinking never moves the page (no flicker) */
+header{position:fixed !important;top:0;left:0;right:0}
+#filters{position:fixed !important;top:var(--hh,0px);left:50%;transform:translateX(-50%);
+  width:min(60rem,100%);box-sizing:border-box;margin:0 !important}
+main{padding-top:calc(var(--top,0px) + .5rem)}
+
+/* Filter panel: its own lighter purple band so it stands apart from the results */
+#filters{background:linear-gradient(180deg,#45286c,#3b2160) !important;border-bottom:2px solid #ffd23f55;
+  border-radius:0 0 14px 14px;box-shadow:0 12px 18px -8px #000d !important}
+
+/* Full-width filter band, no border/rounding; content stays aligned with the results */
+#filters{left:0 !important;right:0;width:100% !important;transform:none !important;border:0 !important;border-radius:0 !important;
+  padding-left:max(1rem,calc((100% - 60rem) / 2 + 1rem)) !important;padding-right:max(1rem,calc((100% - 60rem) / 2 + 1rem)) !important}

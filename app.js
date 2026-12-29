@@ -260,6 +260,7 @@ function restoreFilters() {
 
 function render(e) {
   saveFilters();
+  { const n = activeFilterCount(); const b = document.getElementById('fActive'); if (b) b.textContent = n || ''; }
   if (!restoring) { const typing = e && e.target && e.target.id === 'q'; const push = typing ? lastUrlQ === null : true; lastUrlQ = typing ? $('#q').value : null; syncUrl(booted && push); }
   const q = $('#q').value.trim().toLowerCase();
   const n = parseInt($('#players').value, 10) || 0;
@@ -366,5 +367,35 @@ async function init() {
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });  // click backdrop to close
 }
 
+// Sticky header/filters: shrink the title and collapse filters while scrolled; manual toggle wins.
+let fPref = null;   // null = automatic, 'open' or 'closed' = user choice
+function layoutSticky() {
+  const y = window.scrollY, b = document.body;
+  if (y > 80) b.classList.add('scrolled'); else if (y < 10) { b.classList.remove('scrolled'); if (fPref === 'open') fPref = null; }
+  const collapsed = fPref === 'closed' || (fPref !== 'open' && b.classList.contains('scrolled'));
+  const f = $('#filters'), t = $('#fToggle');
+  if (f.classList.contains('collapsed') !== collapsed) {
+    f.classList.toggle('collapsed', collapsed);
+    t.setAttribute('aria-expanded', !collapsed);
+    t.title = t.ariaLabel = collapsed ? 'Show filters' : 'Hide filters';
+  }
+  const de = document.documentElement.style;
+  de.setProperty('--hh', $('header').offsetHeight + 'px');
+  // Reserve space for the full-size top only while at the top; while scrolled the reserve stays put.
+  if (!document.body.classList.contains('scrolled')) de.setProperty('--top', ($('header').offsetHeight + f.offsetHeight) + 'px');
+}
+function activeFilterCount() {
+  return checked('type').length + checked('series').length + (+$('#players').value ? 1 : 0) +
+    (pressed('#favOnly') ? 1 : 0) + (pressed('#audOnly') ? 1 : 0);
+}
+document.addEventListener('DOMContentLoaded', () => {
+  $('#fToggle').addEventListener('click', () => {
+    fPref = $('#filters').classList.contains('collapsed') ? 'open' : 'closed';
+    layoutSticky();
+  });
+  window.addEventListener('scroll', layoutSticky, { passive: true });
+  { const ro = new ResizeObserver(layoutSticky); ro.observe($('header')); ro.observe($('#filters')); }
+  layoutSticky();
+});
 init().catch(e => { $('#count').textContent = 'Could not load game data. Serve this folder over http(s).'; console.error(e); });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
