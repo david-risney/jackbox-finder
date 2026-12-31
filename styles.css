@@ -14,15 +14,20 @@ button{cursor:pointer}
 .chips input{margin:0}
 .chips label:has(input:checked){background:var(--acc);color:#222}
 #results{list-style:none;padding:0;display:grid;gap:.75rem;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr))}
-#results li{background:var(--card);padding:.75rem;border-radius:.5rem}
+#results li,
+.rand-slot li{background:var(--card);padding:.75rem;border-radius:.5rem}
 #results h2{font-size:1.1rem;margin:0 0 .25rem}
 .pack{color:var(--acc);font-weight:600}
 .meta,.tags{font-size:.85rem;color:var(--muted)}
 .tags span{display:inline-block;border:1px solid #4a3470;border-radius:1rem;padding:0 .4rem;margin:.15rem .15rem 0 0}
 
-#results li{padding:0;overflow:hidden}
-#results li>*:not(.thumb){margin-left:.75rem;margin-right:.75rem}
-#results li>.tags{margin-bottom:.75rem}
+#results li,
+
+.rand-slot li{padding:0;overflow:hidden}
+#results li>*:not(.thumb),
+.rand-slot li>*:not(.thumb){margin-left:.75rem;margin-right:.75rem}
+#results li>.tags,
+.rand-slot li>.tags{margin-bottom:.75rem}
 #results h2{margin-top:.6rem}
 .thumb{position:relative;height:7rem;display:flex;align-items:center;justify-content:center;gap:.5rem;
  background:linear-gradient(135deg,hsl(var(--h) 70% 45%),hsl(calc(var(--h) + 50) 70% 28%));overflow:hidden}
@@ -33,7 +38,7 @@ button{cursor:pointer}
  background:hsl(var(--h) 75% 55%);color:#111;border:2px solid #fff8}
 .thumb .badge{position:absolute;top:.4rem;right:.4rem}
 .chips .badge{min-width:1.4rem;height:1.4rem;font-size:.7rem;margin-right:.3rem}
-@media (prefers-reduced-motion:no-preference){#results li{transition:transform .15s}#results li:hover{transform:translateY(-2px)}}
+@media (prefers-reduced-motion:no-preference){#results li,.rand-slot li{transition:transform .15s}#results li:hover,.rand-slot li:hover{transform:translateY(-2px)}}
 
 .thumb.has-img{height:9rem;background:#000}
 .thumb.has-img .icon,.thumb.has-img .ini{display:none}
@@ -74,8 +79,12 @@ html,body{overflow-x:hidden}
 .thumb.has-img.bg-light::before,.thumb.has-img.bg-dark::before{display:none}
 
 /* Clickable cards */
-#results li{cursor:pointer}
-#results li:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#results li,
+
+/* Clickable cards */
+.rand-slot li{cursor:pointer}
+#results li:focus-visible,
+.rand-slot li:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 
 /* Details dialog */
 #details{max-width:min(40rem,94vw);width:100%;padding:0;border:0;border-radius:.75rem;background:var(--card);color:var(--fg);overflow:hidden}
@@ -106,8 +115,12 @@ html,body{overflow-x:hidden}
 .chips label:has(input:checked){background:var(--acc);color:#222}
 
 /* Cards */
-#results li{border-radius:1rem}
-#results li .meta{margin-top:.6rem}
+#results li,
+
+/* Cards */
+.rand-slot li{border-radius:1rem}
+#results li .meta,
+.rand-slot li .meta{margin-top:.6rem}
 
 /* Name shown only on tiles with no artwork */
 .thumb .tname{display:none}
@@ -180,10 +193,14 @@ header{position:relative}
 @keyframes star-unpop{0%{transform:scale(1)}40%{transform:scale(.6) rotate(-30deg)}100%{transform:scale(1) rotate(0)}}
 @keyframes star-burst{from{transform:scale(.8);opacity:1}to{transform:scale(2.2);opacity:0}}
 @media (hover:hover){
-  #results li .star:not(.on){opacity:0}
-  #results li:hover .star:not(.on),#results li:focus-within .star:not(.on){opacity:1}
-  #results li .star.on{background:transparent;border-color:transparent;text-shadow:0 1px 4px #000c,0 0 2px #000}
-  #results li:hover .star.on,#results li:focus-within .star.on{background:#000a;border-color:var(--acc);text-shadow:none}
+  #results li .star:not(.on),
+  .rand-slot li .star:not(.on){opacity:0}
+  #results li:hover .star:not(.on),#results li:focus-within .star:not(.on),
+  .rand-slot li:hover .star:not(.on),.rand-slot li:focus-within .star:not(.on){opacity:1}
+  #results li .star.on,
+  .rand-slot li .star.on{background:transparent;border-color:transparent;text-shadow:0 1px 4px #000c,0 0 2px #000}
+  #results li:hover .star.on,#results li:focus-within .star.on,
+  .rand-slot li:hover .star.on,.rand-slot li:focus-within .star.on{background:#000a;border-color:var(--acc);text-shadow:none}
 }
 @media (prefers-reduced-motion:reduce){.star,.star:hover,.star.pop,.star.unpop,.star.pop::after{animation:none}}
 
@@ -223,7 +240,10 @@ header{position:relative}
 .pill:focus-visible{outline:3px solid #fff}
 
 /* ---------- Card text area ---------- */
-#results li .meta{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;margin-top:.6rem}
+#results li .meta,
+
+/* ---------- Card text area ---------- */
+.rand-slot li .meta{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;margin-top:.6rem}
 .cname{font-weight:700;color:var(--fg);font-size:1rem}
 .pcount{margin-left:auto;white-space:nowrap;color:var(--fg);font-weight:600}
 .aud{cursor:help}
@@ -385,3 +405,43 @@ main{padding-top:calc(var(--top,0px) + .5rem)}
 .top-row{align-items:center !important}
 .q-label{display:block;font-size:inherit !important}
 .q-label input{width:100%;box-sizing:border-box}
+
+/* ---------- Random pick ---------- */
+.second-row{grid-template-columns:auto auto 1fr auto auto !important}
+.second-row .rand-btn{grid-column:-3;justify-self:end;font-size:1.15rem}
+.second-row .clear-btn{grid-column:-2}
+.rand-btn:hover span{display:inline-block;animation:diceWiggle .5s}
+@keyframes diceWiggle{0%{transform:rotate(0)}30%{transform:rotate(-25deg) scale(1.2)}60%{transform:rotate(20deg)}100%{transform:rotate(0)}}
+.rand-dlg{width:min(22rem,94vw)}
+.rand-stage{position:relative;perspective:800px;margin-top:.75rem;min-height:12rem}
+.rand-slot{list-style:none;margin:0;padding:0}
+.rand-slot li{background:var(--card);overflow:hidden;cursor:pointer}
+.rand-dlg.spinning .rand-slot li{pointer-events:none;animation:flick .12s ease-out}
+.rand-dlg.spinning .rand-stage{animation:shake .25s infinite}
+@keyframes flick{from{transform:translateY(-18px) rotateX(35deg) scale(.96);filter:blur(3px) brightness(1.3);opacity:.6}to{transform:none;filter:none;opacity:1}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px) rotate(-.4deg)}75%{transform:translateX(2px) rotate(.4deg)}}
+.rand-dlg.landed .rand-slot li{animation:landPop .6s cubic-bezier(.2,1.6,.4,1);box-shadow:0 0 0 3px #ffd23f,0 0 28px #ffd23f99}
+@keyframes landPop{0%{transform:scale(.85) rotate(-3deg)}60%{transform:scale(1.06) rotate(1deg)}100%{transform:scale(1)}}
+.rand-msg{text-align:center;min-height:1.4em;margin:.75rem 0 .5rem;font-weight:700;color:#ffd23f}
+.rand-dlg.spinning .rand-msg{color:var(--muted);font-weight:400}
+.rand-actions{display:flex}.rand-actions .join-go{flex:1}
+.rand-actions .join-go:disabled{opacity:.5;cursor:default}
+.confetti{position:absolute;top:40%;left:50%;width:8px;height:12px;border-radius:2px;pointer-events:none;
+  animation:confetti 1.1s ease-out forwards}
+@keyframes confetti{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+@media (prefers-reduced-motion:reduce){.rand-dlg.spinning .rand-stage,.rand-dlg.spinning .rand-slot li,.rand-dlg.landed .rand-slot li{animation:none}}
+
+/* Random button lives in the header with the other icon buttons */
+.second-row{grid-template-columns:auto auto 1fr auto !important}
+.second-row .clear-btn{grid-column:-2}
+.header-btn.rand-btn{right:7rem;font-size:1.15rem;display:grid;place-items:center}
+header{padding-left:10rem;padding-right:10rem}
+@media (max-width:40rem){header{padding-right:10.5rem !important}}
+
+.rand-stage{min-height:0;display:flex;align-items:flex-start}
+.rand-stage .rand-slot{width:100%}
+.rand-measure{position:absolute;left:-9999px;top:0;visibility:hidden;display:flex;flex-direction:column;align-items:stretch}
+.rand-msg{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* The landing pop/glow and confetti briefly poke past the edges; never show a sideways scrollbar */
+.rand-dlg{overflow-x:hidden}

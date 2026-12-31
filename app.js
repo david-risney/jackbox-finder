@@ -180,6 +180,7 @@ function openDlgName() {
   if ($('#joinDlg').open) return 'join';
   if ($('#packsDlg').open) return 'packs';
   if ($('#details').open) return 'game';
+  if ($('#randDlg').open) return 'random';
   return '';
 }
 function stateQuery() {
@@ -222,10 +223,11 @@ function applyUrl() {
   // dialogs
   const want = p.get('game') ? 'game' : (p.get('dialog') || '');
   const g = p.get('game') && data.games.find(x => x.name === p.get('game'));
-  ['#joinDlg', '#packsDlg', '#details'].forEach(id => { if ($(id).open) $(id).close(); });
+  ['#joinDlg', '#packsDlg', '#details', '#randDlg'].forEach(id => { if ($(id).open && !(id === '#randDlg' && want === 'random')) $(id).close(); });
   if (want === 'join') { $('#roomCode').value = (p.get('code') || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4); $('#joinDlg').showModal(); }
   else if (want === 'packs') { $('#packsHint').hidden = true; $('#packsDlg').showModal(); }
   else if (g) openDetails(g);
+  else if (want === 'random' && !$('#randDlg').open) { $('#randDlg').showModal(); rollRandom(); }
   applyingUrl = false;
 }
 // Open a dialog as a new history entry; closing it from the UI steps back.
@@ -282,7 +284,11 @@ function render(e) {
 
   $('#count').textContent = `${list.length} game${list.length === 1 ? '' : 's'}`;
   const ul = $('#results');
-  ul.replaceChildren(...list.map(g => {
+  currentList = list;
+  ul.replaceChildren(...list.map(makeCard));
+}
+let currentList = [];
+function makeCard(g) {
     const li = document.createElement('li');
     const m = document.createElement('div'); m.className = 'meta';
     const nm = document.createElement('span'); nm.className = 'cname';
@@ -298,20 +304,20 @@ function render(e) {
     li.addEventListener('click', () => openWithHistory(() => openDetails(g)));
     li.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openWithHistory(() => openDetails(g)); } });
     return li;
-  }));
 }
 
 async function init() {
   data = await (await fetch('games.json')).json();
   let owned = [];
-  try { owned = JSON.parse(localStorage.getItem(OWNED_KEY) || '[]'); } catch (e) { owned = []; }
+  let firstRun = false;
+  try { const raw = localStorage.getItem(OWNED_KEY); firstRun = raw === null; owned = JSON.parse(raw || '[]'); } catch (e) { owned = []; }
   // Numbered Party Packs first (1, 2, 3…), then the other collections.
   const packRank = p => isNaN(p) ? [1, p === 'Standalone' ? '~' : p] : [0, +p];
   [...new Set(data.games.flatMap(g => [String(g.pack), ...(g.alsoIn||[])]))].sort((x, y) => {
     const [a1, b1] = packRank(x), [a2, b2] = packRank(y);
     return a1 - a2 || (a1 ? String(b1).localeCompare(String(b2)) : b1 - b2);
   }).forEach(p =>
-    { chip($('#packs'), 'pack', p, packLabel(isNaN(p) ? p : +p), owned.includes(p)); $('#packs').lastChild.prepend(packBadge(isNaN(p) ? p : +p)); });
+    { chip($('#packs'), 'pack', p, packLabel(isNaN(p) ? p : +p), firstRun || owned.includes(p)); $('#packs').lastChild.prepend(packBadge(isNaN(p) ? p : +p)); });
   Object.keys(data.types).forEach(k => chip($('#types'), 'type', k, typeText(k), false));
   [...new Set(data.games.map(g => g.series).filter(Boolean))].sort().forEach(s =>
     chip($('#seriesPicks'), 'series', s, '🎞️ ' + s, false));
@@ -346,7 +352,6 @@ async function init() {
   pd.addEventListener('close', onDlgClose);
   $('#packsDone').addEventListener('click', () => pd.close());
   pd.addEventListener('click', e => { if (e.target === pd) pd.close(); });
-  const firstVisit = owned.length === 0;   // first visit: ask which packs you own
   // "Clear filters" should not wipe the owned packs: restore them after the form resets.
   f.addEventListener('reset', () => setTimeout(() => {
     ['#favOnly', '#audOnly'].forEach(id => $(id).setAttribute('aria-pressed', 'false'));
@@ -360,7 +365,7 @@ async function init() {
   const dlg = $('#details');
   dlg.addEventListener('close', onDlgClose);
   if (hasUrlState()) applyUrl(); else { restoreFilters(); render(); syncUrl(false); }
-  if (firstVisit && !openDlgName()) { $('#packsHint').hidden = false; pd.showModal(); }   // first visit: ask which packs you own
+  // First visit: start with every pack selected (render() saves it), no popup.
   window.addEventListener('popstate', applyUrl);
   booted = true;
   $('#dClose').addEventListener('click', () => dlg.close());
@@ -396,6 +401,71 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', layoutSticky, { passive: true });
   { const ro = new ResizeObserver(layoutSticky); ro.observe($('header')); ro.observe($('#filters')); }
   layoutSticky();
+});
+// ---- Random pick: slot-machine style spin through the current results ----
+let rollTimer = null;
+function rollRandom() {
+  const dlg = $('#randDlg'), slot = $('#randSlot'), msg = $('#randMsg'), btn = $('#reroll');
+  clearTimeout(rollTimer);
+  const list = currentList;
+  dlg.classList.remove('landed');
+  if (!list.length) { slot.replaceChildren(); msg.textContent = 'No games match the current filters.'; btn.disabled = true; return; }
+  sizeStage(list);
+  const winner = list[Math.floor(Math.random() * list.length)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const total = reduce ? 0 : 3800;               // several seconds of suspense
+  const start = performance.now();
+  let last = null;
+  dlg.classList.add('spinning'); btn.disabled = true; msg.textContent = 'Rolling…';
+  const show = g => { slot.replaceChildren(makeCard(g)); };
+  const step = () => {
+    const t = (performance.now() - start) / (total || 1);
+    if (t >= 1) {
+      show(winner);
+      dlg.classList.remove('spinning'); void dlg.offsetWidth; dlg.classList.add('landed');
+      msg.textContent = '🎉 ' + winner.name + '!';
+      btn.disabled = false;
+      if (!reduce) confetti();
+      return;
+    }
+    // Random card each tick (never the same twice in a row, when possible), slowing down over time.
+    let g; do { g = list[Math.floor(Math.random() * list.length)]; } while (list.length > 1 && g === last);
+    last = g; show(g);
+    rollTimer = setTimeout(step, 50 + 420 * t * t * t);
+  };
+  step();
+}
+// Fix the card area to the tallest card in the list so the popup never changes size mid-spin.
+function sizeStage(list) {
+  const stage = document.querySelector('.rand-stage'), slot = $('#randSlot');
+  const m = document.createElement('ul'); m.className = 'rand-slot rand-measure';
+  m.style.width = slot.clientWidth + 'px';
+  m.append(...list.map(makeCard));
+  document.querySelector('#randDlg').append(m);
+  const h = Math.max(...[...m.children].map(li => li.offsetHeight));
+  m.remove();
+  stage.style.height = h + 'px';
+}
+function confetti() {
+  const stage = document.querySelector('.rand-stage');
+  const colors = ['#ffd23f', '#e8422e', '#3cc9c0', '#ff3f8e', '#7c3aed', '#fff'];
+  for (let i = 0; i < 40; i++) {
+    const p = document.createElement('i'); p.className = 'confetti';
+    const ang = Math.random() * Math.PI * 2, dist = 80 + Math.random() * 140;
+    p.style.background = colors[i % colors.length];
+    p.style.setProperty('--dx', Math.cos(ang) * dist + 'px');
+    p.style.setProperty('--dy', Math.sin(ang) * dist - 40 + 'px');
+    p.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg');
+    stage.append(p); setTimeout(() => p.remove(), 1200);
+  }
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const rd = $('#randDlg');
+  $('#randBtn').addEventListener('click', () => openWithHistory(() => { rd.showModal(); rollRandom(); }));
+  $('#reroll').addEventListener('click', rollRandom);
+  $('#randClose').addEventListener('click', () => rd.close());
+  rd.addEventListener('click', e => { if (e.target === rd) rd.close(); });
+  rd.addEventListener('close', () => { clearTimeout(rollTimer); rd.classList.remove('spinning'); onDlgClose(); });
 });
 init().catch(e => { $('#count').textContent = 'Could not load game data. Serve this folder over http(s).'; console.error(e); });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');

@@ -17,6 +17,7 @@
     <text x="4" y="32" font-size="30" textLength="292" lengthAdjust="spacingAndGlyphs">THE JACKBOX</text>
     <text x="4" y="104" font-size="76" textLength="292" lengthAdjust="spacingAndGlyphs">FINDER</text>
   </g></svg></h1><p>Which pack has that game?</p>
+  <button type="button" id="randBtn" class="icon-btn header-btn rand-btn" title="Pick a random game from the current results" aria-label="Pick a random game" aria-haspopup="dialog"><span aria-hidden="true">🎲</span></button>
   <button type="button" id="joinBtn" class="icon-btn header-btn join-btn" title="Join a game on jackbox.tv" aria-label="Join a game on jackbox.tv" aria-haspopup="dialog">
     <span aria-hidden="true">📱</span><span class="out-badge" aria-hidden="true">↗</span>
   </button>
@@ -62,6 +63,15 @@
     </div>
   </form>
   <p class="join-msg" id="joinMsg" aria-live="polite">Enter the 4-letter code shown on the TV.</p>
+</dialog>
+<dialog id="randDlg" class="packs-dlg rand-dlg" aria-labelledby="randTitle">
+  <div class="dlg-head">
+    <h2 id="randTitle"><span aria-hidden="true">🎲</span> Random pick</h2>
+    <button type="button" id="randClose" class="icon-btn dlg-close" title="Close" aria-label="Close">✕</button>
+  </div>
+  <div class="rand-stage"><ul class="rand-slot" id="randSlot" aria-live="polite"></ul></div>
+  <p class="rand-msg" id="randMsg"></p>
+  <div class="rand-actions"><button type="button" id="reroll" class="join-go">🎲 Roll again</button></div>
 </dialog>
 <dialog id="packsDlg" class="packs-dlg" aria-labelledby="packsTitle">
   <div class="dlg-head">
