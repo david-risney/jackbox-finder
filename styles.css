@@ -360,3 +360,28 @@ main{padding-top:calc(var(--top,0px) + .5rem)}
 /* Full-width filter band, no border/rounding; content stays aligned with the results */
 #filters{left:0 !important;right:0;width:100% !important;transform:none !important;border:0 !important;border-radius:0 !important;
   padding-left:max(1rem,calc((100% - 60rem) / 2 + 1rem)) !important;padding-right:max(1rem,calc((100% - 60rem) / 2 + 1rem)) !important}
+
+/* Clear button now ends the second row */
+.top-row{grid-template-columns:1fr auto auto !important}
+.second-row{grid-template-columns:auto auto 1fr auto !important}
+.second-row .clear-btn{grid-column:-2;justify-self:end}
+/* jackbox.tv button: centered phone, arrow as a corner badge */
+.join-btn{display:grid;place-items:center}
+.out-badge{position:absolute;top:-.4rem;right:-.4rem;width:1.15rem;height:1.15rem;border-radius:50%;
+  display:grid;place-items:center;background:#ffd23f;color:#1d1030;font-size:.75rem;font-weight:900;line-height:1;
+  box-shadow:0 1px 3px #0008;transition:transform .15s}
+.join-btn:hover .out-badge{transform:translate(2px,-2px)}
+/* Narrow screens: icon-only Favorites, left-aligned logo, no subtitle */
+@media (max-width:40rem){
+  #favOnly .fl{display:none}
+  #favOnly{padding-left:.7rem;padding-right:.7rem}
+  header{text-align:left;padding-left:1rem !important;padding-right:7.5rem !important}
+  header h1.logo-ydkj{margin:0 !important}
+  header .ydkj{margin:0 !important;width:150px}
+  header h1.logo-ydkj + p{display:none}
+}
+
+/* No visible Search label: the search row looks the same collapsed or expanded */
+.top-row{align-items:center !important}
+.q-label{display:block;font-size:inherit !important}
+.q-label input{width:100%;box-sizing:border-box}
